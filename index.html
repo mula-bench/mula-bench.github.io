@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf7">
+<title>MuLA-Bench · Multilingual Long-Form Audio Understanding | ICLR 2027</title>
+<meta name="description" content="MuLA-Bench evaluates long-form audio understanding across 16 languages and 8 domains, with 5,038 questions grounded in real recordings. Paper, benchmark data and results from ICLR 2027.">
+<link rel="canonical" href="https://mula-bench.github.io/">
+<meta property="og:url" content="https://mula-bench.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MuLA-Bench | ICLR 2027">
+<meta property="og:description" content="A Multilingual Long-Form Audio Understanding Benchmark via Multi-Tier Auditing">
+<meta property="og:image" content="https://mula-bench.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="MuLA-Bench: A Multilingual Long-Form Audio Understanding Benchmark via Multi-Tier Auditing">
+<meta name="citation_author" content="Zeyu Yang">
+<meta name="citation_author" content="Xinyu Zhang">
+<meta name="citation_author" content="Zibo Bi">
+<meta name="citation_author" content="Pei Zhang">
+<meta name="citation_author" content="Xize Cheng">
+<meta name="citation_author" content="Baosong Yang">
+<meta name="citation_author" content="Satoshi Nakamura">
+<meta name="citation_conference_title" content="The Fifteenth International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_pdf_url" content="https://openreview.net/pdf?id=Hx3GpkaQ5T">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preload" href="fonts/Fraunces_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="signal.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip" href="#benchmark" data-zh="跳至基准介绍">Skip to benchmark</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M13.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6.5-6.5Z"/><path d="M13 2.5v7h7M8 13h8M8 17h6"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.64.7.5 5.92.5 12.37c0 5.15 3.29 9.52 7.86 11.05.57.1.78-.25.78-.56l-.02-2.18c-3.19.7-3.86-1.39-3.86-1.39-.52-1.35-1.28-1.71-1.28-1.71-1.04-.73.08-.71.08-.71 1.15.08 1.76 1.2 1.76 1.2 1.02 1.78 2.68 1.27 3.34.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.29-5.23-5.76 0-1.27.45-2.31 1.19-3.13-.12-.29-.52-1.48.11-3.09 0 0 .97-.31 3.17 1.2A10.8 10.8 0 0 1 12 6.31c.98 0 1.96.13 2.87.39 2.2-1.51 3.17-1.2 3.17-1.2.63 1.61.23 2.8.11 3.09.74.82 1.19 1.86 1.19 3.13 0 4.48-2.69 5.46-5.25 5.75.41.36.78 1.08.78 2.18l-.02 3.22c0 .31.21.67.79.55 4.56-1.53 7.86-5.89 7.86-11.05C23.5 5.92 18.35.7 12 .7Z"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M4 8.5A2 2 0 0 1 6 6.5h4v6.7c0 3.3-1.9 5.3-5.2 5.3M4 8.5v4h6M14 8.5a2 2 0 0 1 2-2h4v6.7c0 3.3-1.9 5.3-5.2 5.3M14 8.5v4h6" stroke-width="2.1"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.3" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
+<symbol id="copymark" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="laurel" viewBox="0 0 24 32"><path fill="currentColor" stroke="none" d="M20.7 30.2Q6 24.7 7.8 9.5Q6.4 24.4 21.4 29.1ZM8 10.5Q7 5.8 12.7 1Q12.9 7.7 8 10.5M7.4 14.9Q2.4 12 3.5 5.8Q7.9 9 7.4 14.9M7.9 16.8Q7.8 10.6 13 8.8Q12 14.5 7.9 16.8M8.5 20.4Q2.6 19 .9 13.1Q6.8 14.2 8.5 20.4M10.5 22.8Q7.8 17.2 12.1 14Q13.5 19.2 10.5 22.8M13.6 25.8Q6.4 26.2 3.6 20.5Q10.4 20.7 13.6 25.8M16.8 28.2Q11.6 24.5 14.1 19.7Q18.7 23.2 16.8 28.2M19.8 29.4Q13.5 32.3 9.7 27.7Q13.3 26.1 19.8 29.4"/></symbol>
+</defs></svg>
+<header>
+  <div class="wrap navrow">
+    <a class="brand" href="#overview" aria-label="MuLA-Bench"><img src="icon.png" width="42" height="42" alt="">MuLA-Bench</a>
+    <nav id="nav" aria-label="Main"><a class="current" href="#overview" data-zh="概览">Overview</a><a href="#benchmark" data-zh="评测基准">Benchmark</a><a href="#results" data-zh="实验结果">Results</a><a href="#citation" data-zh="引用">Citation</a></nav>
+    <div class="utility"><button class="lang" id="language" type="button"><svg class="ico"><use href="#globe"/></svg><span lang="zh-CN">中文</span></button>
+    <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button></div>
+  </div>
+</header>
+<main>
+  <section id="overview" aria-labelledby="title">
+    <div class="cover">
+      <img class="wave" width="2760" height="1650" fetchpriority="high" src="signal.webp" alt="">
+      <div class="wrap">
+        <div class="hero">
+          <div class="venue"><svg><use href="#laurel"/></svg>ICLR 2027<svg><use href="#laurel"/></svg></div>
+          <h1 id="title">MuLA-Bench</h1>
+          <p class="subtitle" data-zh="基于多层审核的&#10;多语言长音频理解评测基准">A Multilingual Long-Form Audio Understanding Benchmark via Multi-Tier Auditing</p>
+          <div class="actions">
+            <a class="btn primary" href="https://openreview.net/pdf?id=Hx3GpkaQ5T" target="_blank" rel="noopener"><svg class="ico"><use href="#paper"/></svg><span data-zh="论文">Paper</span></a>
+            <a class="btn" href="https://github.com/QwenLM/Omnilingua-Bench/tree/main/MuLA-Bench" target="_blank" rel="noopener"><svg class="ico"><use href="#github"/></svg><span data-zh="代码与数据">Code &amp; Data</span></a>
+            <a class="btn" href="#citation"><svg class="ico"><use href="#quote"/></svg>BibTeX</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap credits">
+      <div class="authors" aria-label="Authors">
+        <span>Zeyu Yang<sup>1,2</sup></span> <span>Xinyu Zhang<sup>2</sup></span> <span>Zibo Bi<sup>2,3</sup></span> <span>Pei Zhang<sup>2</sup></span> <span>Xize Cheng<sup>2</sup></span> <span>Baosong Yang<sup>2</sup></span> <span>Satoshi Nakamura<sup>1</sup></span>
+      </div>
+      <div class="institutes">
+        <span><sup>1</sup><span data-zh="香港中文大学（深圳）">The Chinese University of Hong Kong, Shenzhen</span></span>
+        <span><sup>2</sup><span data-zh="阿里巴巴集团 Alibaba Token Hub">Alibaba Token Hub, Alibaba Group</span></span>
+        <span><sup>3</sup><span data-zh="西安交通大学">Xi’an Jiaotong University</span></span>
+      </div>
+    </div>
+    <dl class="facts wrap">
+      <div><dt data-zh="开放式问题">Questions</dt><dd>5,038</dd></div>
+      <div><dt data-zh="原始录音">Recordings</dt><dd>1,732</dd></div>
+      <div><dt data-zh="音频小时数">Hours of audio</dt><dd>1,341</dd></div>
+      <div><dt data-zh="语言">Languages</dt><dd>16</dd></div>
+      <div><dt data-zh="领域">Domains</dt><dd>8</dd></div>
+    </dl>
+  </section>
+  <section class="wrap content" id="benchmark" aria-labelledby="bench-heading">
+    <h2 id="bench-heading" data-zh="评测基准">Benchmark</h2>
+    <div class="intro">
+       <p data-zh="模型能把间隔半小时的两句话联系起来，却未必能判断掌声从何时响起。MuLA-Bench 通过两类问题，分别考察模型能从长录音中听懂哪些内容、辨认哪些声音。">A model can connect two remarks half an hour apart and still miss the moment the applause begins. MuLA-Bench tests what models understand about speech and sound in long recordings.</p>
+       <p data-zh="3,840 道语义题在每个语言与领域组合中各有 30 道。另有 1,198 道声学题取材于录音中自然出现的笑声、音乐等事件。语言专家会结合原始音频逐题核对答案和证据。">The 3,840 semantic questions include 30 per language and domain pair. Another 1,198 questions cover naturally occurring sounds such as laughter and music. Language experts checked every question, answer and supporting audio segment.</p>
+    </div>
+    <article class="example">
+      <div class="sample-header"><h3 data-zh="同一段录音的五种问法">Five questions, one recording</h3><span data-zh="韩语鬼屋探险录音 · 32 分 57 秒">Korean haunted-house walkthrough · 32:57</span></div>
+      <div class="chooser" role="group" aria-label="Question type" id="categories"></div>
+      <div class="example-body" aria-live="polite">
+         <div class="qa">
+           <div class="q" id="q"></div>
+           <p class="a" id="a"></p>
+           <details id="original"><summary data-zh="查看韩语原题">Original Korean question</summary><p lang="ko" id="korean"></p></details>
+         </div>
+         <div class="evidence"><div class="ribbon"><div class="track" id="track"></div><div class="scale"><span>00:00</span><span>32:57</span></div></div><div id="evi"></div></div>
+      </div>
+    </article>
+    <div class="caption"><span data-zh="示例改编自论文图 1，时间标记指向原始录音中的证据。">Adapted from the paper’s Korean example. Marks locate evidence in the recording.</span><a href="https://github.com/QwenLM/Omnilingua-Bench/tree/main/MuLA-Bench#loading" target="_blank" rel="noopener" data-zh="数据加载示例">Dataset loading example</a></div>
+  </section>
+  <section id="results" aria-labelledby="results-heading" class="content wrap">
+    <h2 id="results-heading" data-zh="实验结果">Results</h2>
+    <p class="lead" data-zh="11 个模型中，语义题的最高准确率为 79.06%，声学题为 55.59%。点击各列标题可切换排序。">Across 11 models, the best accuracy reaches 79.06% on speech content and 55.59% on acoustic events. Select a column to sort the results.</p>
+    <div class="tabletools"><div id="filter" role="group" aria-label="Model type">
+      <button data-group="all" aria-pressed="true" data-zh="全部模型">All models</button><button data-group="api" aria-pressed="false" data-zh="托管模型">Hosted</button><button data-group="open" aria-pressed="false" data-zh="开放权重">Open-weight</button></div>
+      <label class="mobilemetric"><span data-zh="指标">Metric</span><select id="metric"></select></label>
+      <span class="units" data-zh="准确率（%）">Accuracy (%)</span>
+    </div>
+    <div id="results-table"><table><caption class="sr">MuLA-Bench model accuracy (%)</caption><thead><tr id="columns"></tr></thead><tbody id="scores"></tbody></table></div>
+    <p class="note" data-zh="结果取自 ICLR 2027 论文表 2。未作答的题目计零分。开放权重模型受各自的上下文长度限制，部分长录音只能输入开头一段。">ICLR 2027 paper, Table 2. Missing answers count as incorrect. Open-weight models received only the beginning of recordings that exceeded their context limits.</p>
+  </section>
+  <section id="citation" class="content wrap" aria-labelledby="citation-heading">
+    <div class="citehead"><h2 id="citation-heading" data-zh="引用">Citation</h2><button class="btn copy" id="copy"><svg class="ico"><use href="#copymark"/></svg><span id="copyText" aria-live="polite" data-zh="复制 BibTeX">Copy BibTeX</span></button></div>
+    <pre id="bibtex" tabindex="0">@inproceedings{yang2027mulabench,
+  title     = {{MuLA-Bench}: A Multilingual Long-Form Audio Understanding Benchmark via Multi-Tier Auditing},
+  author    = {Yang, Zeyu and Zhang, Xinyu and Bi, Zibo and Zhang, Pei and
+               Cheng, Xize and Yang, Baosong and Nakamura, Satoshi},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=Hx3GpkaQ5T}
+}</pre>
+    <p class="note" data-zh="问题、答案和审核标签按 CC BY-NC 4.0 发布。原始录音的权利归各自权利人所有。">Questions, answers and audit labels are available under CC BY-NC 4.0. Rights to source recordings remain with their respective owners.</p>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="icon.png" alt="" width="32" height="32">MuLA-Bench</a><div class="footlinks">
+  <a href="https://openreview.net/forum?id=Hx3GpkaQ5T" target="_blank" rel="noopener">OpenReview</a>
+  <a href="https://github.com/QwenLM/Omnilingua-Bench/tree/main/MuLA-Bench" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+</div></div></footer>
+</body>
+</html>
